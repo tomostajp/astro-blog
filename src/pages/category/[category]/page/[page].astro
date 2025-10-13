@@ -1,0 +1,53 @@
+---
+import DefaultLayout from '../../../../layouts/DefaultLayout.astro';
+import { getCategories, getPosts } from '../../../../library/microcms';
+import PostCard from '../../../../components/PostCard.astro';
+import CategoryList from '../../../../components/CategoryList.astro';
+import Pagination from '../../../../components/Pagination.astro';
+
+import type { Page } from 'astro';
+import type { Blog } from '../../../../library/microcms';
+
+export async function getStaticPaths({ paginate }: any) {
+    // カテゴリーを全件取得
+    const categoriesResponse = await getCategories();
+
+    // カテゴリーごとに、記事を絞り込んで取得
+    const allPaths = [];
+    for (const category of categoriesResponse.contents) {
+        const postsResponse = await getPosts({
+            filters: `category[equals]${category.id}`
+        });
+        const posts = postsResponse.contents;
+
+        // IDのリストを作る
+        const paths = paginate(posts, {
+            params: { category: category.id },
+            props: { categoryName: category.name },
+            pageSize: 2
+        });
+        allPaths.push(...paths);
+    }
+
+    return allPaths;
+}
+
+const { page } = Astro.props as { page: Page<Blog> };
+---
+
+<DefaultLayout title="ブログ">
+        <!-- INSERT_YOUR_CODE -->
+        <!-- カテゴリ一覧 -->
+         <CategoryList />
+
+        <!-- Blog Posts -->
+        <div class="space-y-8">
+            <!-- Post 1 -->
+			{page.data.map((post) => (
+                <PostCard post={post} />
+			))}
+        </div>
+
+        <!-- Pagination -->
+        <Pagination page={page} />
+</DefaultLayout>

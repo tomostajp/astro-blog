@@ -1,0 +1,36 @@
+---
+import DefaultLayout from '../../layouts/DefaultLayout.astro';
+import { getPosts } from '../../library/microcms';
+import PostCard from '../../components/PostCard.astro';
+import CategoryList from '../../components/CategoryList.astro';
+import Pagination from '../../components/Pagination.astro';
+
+import type { Page } from 'astro';
+import type { Blog } from '../../library/microcms';
+
+export async function getStaticPaths({ paginate }: any) {
+    const response = await getPosts();
+    const posts = response.contents;
+
+    return paginate(posts, { pageSize: 2 });
+}
+
+const { page } = Astro.props as { page: Page<Blog> };
+---
+
+<DefaultLayout title="ブログ">
+        <!-- INSERT_YOUR_CODE -->
+        <!-- カテゴリ一覧 -->
+         <CategoryList />
+
+        <!-- Blog Posts -->
+        <div class="space-y-8">
+            <!-- Post 1 -->
+			{page.data.map((post) => (
+                <PostCard post={post} />
+			))}
+        </div>
+
+        <!-- Pagination -->
+        <Pagination page={page} />
+</DefaultLayout>

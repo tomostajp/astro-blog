@@ -1,0 +1,31 @@
+---
+import { formatDate } from '../library/microcms';
+const { post } = Astro.props;
+---
+<a href={`/posts/${post.id}`} class="block">
+                <article class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow duration-200 cursor-pointer">
+                    <div class="md:flex">
+                        <div class="md:w-1/3">
+                            {post.eyecatch ?
+                            <img src={post.eyecatch.url} alt="" class="w-full h-48 md:h-full object-cover">
+                            :
+                            <img src="/assets/img/no-image.png" alt="" class="w-full h-48 md:h-full object-cover">
+                            }
+                        </div>
+                        <div class="md:w-2/3 p-6">
+                            <div class="flex items-center text-sm text-gray-500 mb-2">
+                                <time datetime={post.publishedAt}>{formatDate(String(post.publishedAt))}</time>
+                            </div>
+                            <h2 class="text-xl font-semibold text-gray-800 mb-3 hover:text-blue-600 transition-colors">
+                                {post.title}
+                            </h2>
+                            <p class="text-gray-600 leading-relaxed mb-4">
+                                {post.content?.replace(/<[^>]+>/g, '').slice(0, 100)}
+                            </p>
+                            <span class="text-blue-600 hover:text-blue-800 font-medium text-sm">
+                                続きを読む →
+                            </span>
+                        </div>
+                    </div>
+                </article>
+            </a>

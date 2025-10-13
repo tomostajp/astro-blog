@@ -1,0 +1,16 @@
+---
+import { getCategories } from '../../library/microcms';
+
+export async function getStaticPaths() {
+    // すべてのカテゴリーのIDを許可する
+    const response = await getCategories();
+    return response.contents.map((category) => ({
+        params: {
+            category: category.id
+        }
+    }));
+}
+
+const { category } = Astro.params;
+return Astro.rewrite(`/category/${category}/page/1`);
+---

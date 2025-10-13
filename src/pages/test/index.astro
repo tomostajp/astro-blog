@@ -1,0 +1,48 @@
+---
+const age: string = null;
+const sum: number = 100 + 5;
+
+// JSON = JavaScript Object Notation
+// 添字
+const posts = [
+    {
+        "title": "はじめてのブログ記事です",
+        "date": "2025-01-01"
+    },
+    {
+        "title": "2つ目の記事です",
+        "date": "2025-01-02"
+    },
+    {
+        "title": "3つ目の記事です",
+        "date": "2025-01-03"
+    }
+];
+---
+
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog</title>
+
+    <style>
+        li span[data-status="current"] {
+            background-color: #000;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <p>年齢: {age}</p>
+    <p>{age ? "値が入っています" : "値が入っていません"}</p>
+    <p>合計: {sum}</p>
+    {posts.map((post) => (
+        <p>タイトル： {post.title}</p>
+    ))}
+
+</body>
+</html>

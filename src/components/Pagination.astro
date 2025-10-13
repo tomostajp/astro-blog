@@ -1,0 +1,48 @@
+---
+const { page } = Astro.props;
+---
+
+<div class="mt-12 flex justify-center">
+            <nav class="flex space-x-2">
+                <ul class="flex gap-2">
+                    {page.url.prev &&
+                    <li>
+                        <a href={page.url.prev}>
+                            <span class="px-3 py-2 text-sm font-medium border rounded-md border-gray-300">
+                                前へ
+                            </span>
+                        </a>
+                    </li>
+                    }
+                    {Array.from({ length: page.lastPage }, (_, i) => i + 1).map((pageNum) => (
+                    <li>
+                        {pageNum === page.currentPage ?
+                        <span data-status="current" class="px-3 py-2 text-sm font-medium border rounded-md border-gray-300">{pageNum}</span>
+                        :
+                        <a href={`/page/${pageNum}`}>
+                            <span class="px-3 py-2 text-sm font-medium border rounded-md border-gray-300">
+                                {pageNum}
+                            </span>
+                        </a>
+                        }
+                    </li>
+                    ))}
+                    {page.url.next &&
+                    <li>
+                        <a href={page.url.next}>
+                            <span class="px-3 py-2 text-sm font-medium text-gray-500 bg-white border border-gray-300 rounded-md hover:bg-gray-50">
+                            次へ
+                            </span>
+                        </a>
+                    </li>
+                    }
+                </ul>
+            </nav>
+        </div>
+
+        <style>
+            [data-status="current"] {
+                background-color: black;
+                color: white;
+            }
+        </style>
