@@ -33,12 +33,13 @@ export async function getStaticPaths({ paginate }: any) {
 }
 
 const { page } = Astro.props as { page: Page<Blog> };
+const { category } = Astro.params;
 ---
 
 <DefaultLayout title="ブログ">
         <!-- INSERT_YOUR_CODE -->
         <!-- カテゴリ一覧 -->
-         <CategoryList />
+         <CategoryList currentCategory={category} />
 
         <!-- Blog Posts -->
         <div class="space-y-8">
